@@ -1,0 +1,26 @@
+# Etiket eşikleri ve ufuklar. PLAN.md K7-K8.
+labels:
+  turkey:
+    mag_thresholds: [3.0, 4.0, 5.0]
+    catalog_min_mag: 1.5      # katalogda saklanan alt sınır
+  world:
+    mag_thresholds: [5.0, 6.0, 7.0]
+    catalog_min_mag: 4.0
+  horizons_days: [1, 7, 30]
+
+split:
+  # Zamansal bölme; Faz 7'de kesin tarihler dondurulur.
+  buffer_days: 30
+
+features:
+  windows_days: [1, 7, 30, 90, 365]
+  b_value_min_events: 50
+  geomag_disturbed: {kp_min: 4.0, dst_max: -50.0}
+
+catalog_merge:
+  time_tolerance_s: 16
+  distance_tolerance_km: 50
+  mag_tolerance: 0.5
+  priority:
+    turkey: [afad, koeri, emsc, usgs]
+    world: [isc, usgs, emsc]
