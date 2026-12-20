@@ -9,33 +9,27 @@ depremler_list = [deprem1, deprem2, deprem3, deprem4, deprem5]
 def buyukluk_oku(deprem):
     return float(deprem["buyukluk"])
 
-depremin_buyuklugu = buyukluk_oku(deprem3)
-deprem_buyukluk_tipi = type(depremin_buyuklugu)
+def siniflandir(buyukluk):
+    if buyukluk >=7 :
+        return "buyuk"
+    elif buyukluk >=5 :
+        return "orta"
+    elif buyukluk >= 3:
+        return "kucuk"
+    else:
+        return "mikro"
 
-print("depremin buyuklugu:", depremin_buyuklugu)
-print("depremin buyukluk tipi", deprem_buyukluk_tipi)
+def esik_etiketleri(buyukluk, num1, num2, num3):
+    return{
+    ">=" + str(num1): buyukluk >= num1,
+    ">=" + str(num2): buyukluk >= num2,
+    ">=" + str(num3): buyukluk >= num3
+    }
 
-def siniflandir(sayi):
-        if depremin_buyuklugu >= sayi:
-              return "buyuk"
-        elif sayi//2 <= depremin_buyuklugu < sayi:
-              return "orta"
-        else:
-              return "kucuk"
-        
-              
-deprem_buyukluk_olcek = siniflandir(5)
+for deprem in depremler_list:
+    buyukluk = buyukluk_oku(deprem)
+    sinif = siniflandir(buyukluk)
+    kontroller = esik_etiketleri(buyukluk, 3,4,5)
+    print(deprem["yer"], buyukluk, sinif, kontroller)
 
-print("Depremin Buyukluk Olcegi:", deprem_buyukluk_olcek)
-
-
-def esik_etiketleri(num1, num2, num3):
-    check_esik1 = depremin_buyuklugu >= num1
-    check_esik2 = depremin_buyuklugu >= num2
-    check_esik3 = depremin_buyuklugu >= num3
-    return check_esik1, check_esik2, check_esik3
-
-etiketler = esik_etiketleri(3,4,5)
-
-print( "Deprem 2 icin Esik Etiketleri:", etiketler)
 
