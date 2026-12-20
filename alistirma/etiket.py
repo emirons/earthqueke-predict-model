@@ -21,9 +21,9 @@ def siniflandir(buyukluk):
 
 def esik_etiketleri(buyukluk, num1, num2, num3):
     return{
-    ">=" + str(num1): buyukluk >= num1,
-    ">=" + str(num2): buyukluk >= num2,
-    ">=" + str(num3): buyukluk >= num3
+        ">=" + str(num1): buyukluk >= num1,
+        ">=" + str(num2): buyukluk >= num2,
+        ">=" + str(num3): buyukluk >= num3
     }
 
 for deprem in depremler_list:
